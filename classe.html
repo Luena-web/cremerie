@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagramme UML E-commerce Professionnel</title>
+    <style>
+        body {
+            font-family: 'Verdana', 'Tahoma', 'Geneva', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f8f9fa;
+            color: #000000;
+        }
+
+        .diagram-title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #000000;
+        }
+
+        .diagram-subtitle {
+            text-align: center;
+            font-size: 16px;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+
+        .diagram-container {
+            width: 1600px;
+            height: 1000px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 1px solid #e1e8ed;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+            position: relative;
+            border-radius: 4px;
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+            shape-rendering: crispEdges;
+            text-rendering: geometricPrecision;
+        }
+
+        .class-rect {
+            fill: #ffffff;
+            stroke: #2c3e50;
+            stroke-width: 2;
+            filter: drop-shadow(3px 3px 6px rgba(0,0,0,0.12));
+        }
+
+        .class-title-rect {
+            fill: #3498db;
+            stroke: #2c3e50;
+            stroke-width: 1;
+        }
+
+        .class-title {
+            font-family: 'Verdana', 'Tahoma', 'Geneva', sans-serif;
+            font-size: 15px;
+            font-weight: bold;
+            text-anchor: middle;
+            dominant-baseline: middle;
+            fill: #ffffff;
+            text-rendering: geometricPrecision;
+        }
+
+        .class-attribute, .class-method {
+            font-family: 'Verdana', 'Tahoma', 'Geneva', sans-serif;
+            font-size: 12px;
+            fill: #000000;
+            text-rendering: geometricPrecision;
+            shape-rendering: crispEdges;
+        }
+
+        .primary-key {
+            font-weight: bold;
+            fill: #e74c3c;
+        }
+
+        .foreign-key {
+            font-style: italic;
+            fill: #8e44ad;
+        }
+
+        .association-line {
+            stroke: #34495e;
+            stroke-width: 2;
+            fill: none;
+            marker-end: url(#arrowhead);
+        }
+
+        .cardinality {
+            font-family: 'Verdana', 'Tahoma', 'Geneva', sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            fill: #e74c3c;
+            text-anchor: middle;
+            text-rendering: geometricPrecision;
+        }
+
+        .separator-line {
+            stroke: #bdc3c7;
+            stroke-width: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="diagram-title">Diagramme de Classes UML</div>
+    <div class="diagram-subtitle">Système E-commerce - Modèle de Données Professionnel</div>
+    
+    <div class="diagram-container">
+        <svg>
+            <defs>
+                <marker id="arrowhead" markerWidth="10" markerHeight="7" 
+                refX="10" refY="3.5" orient="auto">
+                    <polygon points="0 0, 10 3.5, 0 7" fill="#34495e" />
+                </marker>
+            </defs>
+
+            <!-- Classe CLIENT -->
+            <g id="client">
+                <rect x="50" y="200" width="240" height="240" class="class-rect"/>
+                <rect x="50" y="200" width="240" height="35" class="class-title-rect"/>
+                <text x="170" y="217" class="class-title">CLIENT</text>
+                
+                <line x1="50" y1="235" x2="290" y2="235" class="separator-line"/>
+                
+                <text x="60" y="255" class="class-attribute primary-key">+ idClt: int(10) </text>
+                <text x="60" y="270" class="class-attribute">- nomClt: varchar(50)</text>
+                <text x="60" y="285" class="class-attribute">- prenomClt: varchar(50)</text>
+                <text x="60" y="300" class="class-attribute">- emailClt: varchar(100)</text>
+                <text x="60" y="315" class="class-attribute">- motPasseClt: varchar(255)</text>
+                <text x="60" y="330" class="class-attribute">- telClt: varchar(20)</text>
+                <text x="60" y="345" class="class-attribute">- adresseClt: text</text>
+                <text x="60" y="360" class="class-attribute">- dateInscClt: datetime</text>
+                
+                <line x1="50" y1="375" x2="290" y2="375" class="separator-line"/>
+                
+                <text x="60" y="395" class="class-method">+ seConnecter(): boolean</text>
+                <text x="60" y="410" class="class-method">+ seDeconnecter(): void</text>
+                <text x="60" y="425" class="class-method">+ modifierProfilClt(): boolean</text>
+            </g>
+
+            <!-- Classe PRODUIT -->
+            <g id="produit">
+                <rect x="450" y="50" width="240" height="280" class="class-rect"/>
+                <rect x="450" y="50" width="240" height="35" class="class-title-rect"/>
+                <text x="570" y="67" class="class-title">PRODUIT</text>
+                
+                <line x1="450" y1="85" x2="690" y2="85" class="separator-line"/>
+                
+                <text x="460" y="105" class="class-attribute primary-key">+ idProd: int(10) </text>
+                <text x="460" y="120" class="class-attribute">- nomProd: varchar(100)</text>
+                <text x="460" y="135" class="class-attribute">- descProd: text</text>
+                <text x="460" y="150" class="class-attribute">- prixProd: decimal(10,2)</text>
+                <text x="460" y="165" class="class-attribute">- qteStockProd: int(10)</text>
+                <text x="460" y="180" class="class-attribute">- categProd: varchar(50)</text>
+                <text x="460" y="195" class="class-attribute">- imageProd: varchar(255)</text>
+                <text x="460" y="210" class="class-attribute">- dateAjoutProd: datetime</text>
+                <text x="460" y="225" class="class-attribute">- statutProd: enum('actif','inactif')</text>
+                
+                <line x1="450" y1="240" x2="690" y2="240" class="separator-line"/>
+                
+                <text x="460" y="260" class="class-method">+ ajouterProd(): boolean</text>
+                <text x="460" y="275" class="class-method">+ modifierProd(): boolean</text>
+                <text x="460" y="290" class="class-method">+ supprimerProd(): boolean</text>
+                <text x="460" y="305" class="class-method">+ verifierStockProd(): boolean</text>
+            </g>
+
+            <!-- Classe COMMANDE -->
+            <g id="commande">
+                <rect x="450" y="400" width="240" height="260" class="class-rect"/>
+                <rect x="450" y="400" width="240" height="35" class="class-title-rect"/>
+                <text x="570" y="417" class="class-title">COMMANDE</text>
+                
+                <line x1="450" y1="435" x2="690" y2="435" class="separator-line"/>
+                
+                <text x="460" y="455" class="class-attribute primary-key">+ idCmd: int(10) </text>
+                <text x="460" y="470" class="class-attribute foreign-key">- idClt: int(10) </text>
+                <text x="460" y="485" class="class-attribute">- dateCmd: datetime</text>
+                <text x="460" y="500" class="class-attribute">- statutCmd: enum('en_cours','livree)</text>
+                <text x="460" y="515" class="class-attribute">- montantTotalCmd: decimal(10,2)</text>
+                <text x="460" y="530" class="class-attribute">- modePaiementCmd: varchar(50)</text>
+                <text x="460" y="545" class="class-attribute">- adresseLivrCmd: text</text>
+                <text x="460" y="560" class="class-attribute">- dateLivrCmd: datetime</text>
+                
+                <line x1="450" y1="575" x2="690" y2="575" class="separator-line"/>
+                
+                <text x="460" y="595" class="class-method">+ creerCmd(): boolean</text>
+                <text x="460" y="610" class="class-method">+ calculerTotalCmd(): decimal</text>
+                <text x="460" y="625" class="class-method">+ changerStatutCmd(): boolean</text>
+                <text x="460" y="640" class="class-method">+ annulerCmd(): boolean</text>
+            </g>
+
+            <!-- Classe PANIER -->
+            <g id="panier">
+                <rect x="50" y="520" width="240" height="200" class="class-rect"/>
+                <rect x="50" y="520" width="240" height="35" class="class-title-rect"/>
+                <text x="170" y="537" class="class-title">PANIER</text>
+                
+                <line x1="50" y1="555" x2="290" y2="555" class="separator-line"/>
+                
+                <text x="60" y="575" class="class-attribute primary-key">+ idPanier: int(10) </text>
+                <text x="60" y="590" class="class-attribute foreign-key">- idClt: int(10) </text>
+                <text x="60" y="605" class="class-attribute">- dateCreatPanier: datetime</text>
+                <text x="60" y="620" class="class-attribute">- totalPanier: decimal(10,2)</text>
+                
+                <line x1="50" y1="650" x2="290" y2="650" class="separator-line"/>
+                
+                <text x="60" y="670" class="class-method">+ ajouterArticlePanier(): boolean</text>
+                <text x="60" y="685" class="class-method">+ retirerArticlePanier(): boolean</text>
+                <text x="60" y="700" class="class-method">+ viderPanier(): void</text>
+            </g>
+
+            <!-- Classe PAIEMENT -->
+            <g id="paiement">
+                <rect x="800" y="200" width="240" height="240" class="class-rect"/>
+                <rect x="800" y="200" width="240" height="35" class="class-title-rect"/>
+                <text x="920" y="217" class="class-title">PAIEMENT</text>
+                
+                <line x1="800" y1="235" x2="1040" y2="235" class="separator-line"/>
+                
+                <text x="810" y="255" class="class-attribute primary-key">+ idPaie: int(10) </text>
+                <text x="810" y="270" class="class-attribute foreign-key">- idCmd: int(10) </text>
+                <text x="810" y="285" class="class-attribute">- montantPaie: decimal(10,2)</text>
+                <text x="810" y="300" class="class-attribute">- methodePaie: enum('carte',...)</text>
+                <text x="810" y="315" class="class-attribute">- statutPaie: enum('en_attente',...)</text>
+                <text x="810" y="330" class="class-attribute">- datePaie: datetime</text>
+                <text x="810" y="345" class="class-attribute">- refTransactionPaie: varchar(100)</text>
+                <text x="810" y="360" class="class-attribute">- commentairePaie: text</text>
+                
+                <line x1="800" y1="375" x2="1040" y2="375" class="separator-line"/>
+                
+                <text x="810" y="395" class="class-method">+ traiterPaie(): boolean</text>
+                <text x="810" y="410" class="class-method">+ verifierPaie(): boolean</text>
+                <text x="810" y="425" class="class-method">+ rembourserPaie(): boolean</text>
+            </g>
+
+            <!-- Classe LIGNE_COMMANDE -->
+            <g id="ligne-commande">
+                <rect x="800" y="520" width="240" height="220" class="class-rect"/>
+                <rect x="800" y="520" width="240" height="35" class="class-title-rect"/>
+                <text x="920" y="537" class="class-title">LIGNE_COMMANDE</text>
+                
+                <line x1="800" y1="555" x2="1040" y2="555" class="separator-line"/>
+                
+                <text x="810" y="575" class="class-attribute primary-key">+ idLigneCmd: int(10) </text>
+                <text x="810" y="590" class="class-attribute foreign-key">- idCmd: int(10) </text>
+                <text x="810" y="605" class="class-attribute foreign-key">- idProd: int(10) </text>
+                <text x="810" y="620" class="class-attribute">- qteLigneCmd: int(10)</text>
+                <text x="810" y="635" class="class-attribute">- prixUnitLigneCmd: decimal(10,2)</text>
+                <text x="810" y="650" class="class-attribute">- sousTotalLigneCmd: decimal(10,2)</text>
+                <text x="810" y="665" class="class-attribute">- remiseLigneCmd: decimal(5,2)</text>
+                
+                <line x1="800" y1="680" x2="1040" y2="680" class="separator-line"/>
+                
+                <text x="810" y="700" class="class-method">+ calculerSousTotalLigne(): decimal</text>
+                <text x="810" y="715" class="class-method">+ modifierQteLigne(): boolean</text>
+                <text x="810" y="730" class="class-method">+ appliquerRemiseLigne(): boolean</text>
+            </g>
+
+            <!-- ASSOCIATIONS -->
+            
+            <!-- Client -> Commande -->
+            <line x1="290" y1="320" x2="450" y2="530" class="association-line"/>
+            <text x="340" y="390" class="cardinality">1</text>
+            <text x="410" y="510" class="cardinality">1..*</text>
+
+            <!-- Client -> Panier -->
+            <line x1="170" y1="440" x2="170" y2="520" class="association-line"/>
+            <text x="150" y="460" class="cardinality">1</text>
+            <text x="150" y="500" class="cardinality">1</text>
+
+            <!-- Produit -> Commande (via LigneCommande) -->
+            <line x1="690" y1="190" x2="800" y2="630" class="association-line"/>
+            <text x="720" y="210" class="cardinality">1</text>
+            <text x="770" y="610" class="cardinality">1..*</text>
+
+            <!-- Commande -> Paiement -->
+            <line x1="690" y1="440" x2="800" y2="320" class="association-line"/>
+            <text x="720" y="400" class="cardinality">1</text>
+            <text x="770" y="340" class="cardinality">1</text>
+
+            <!-- Commande -> LigneCommande -->
+            <line x1="690" y1="580" x2="800" y2="630" class="association-line"/>
+            <text x="720" y="590" class="cardinality">1</text>
+            <text x="770" y="620" class="cardinality">1..*</text>
+
+            <!-- Légende -->
+            <g id="legende">
+                <rect x="1200" y="50" width="300" height="280" fill="#fdfdfd" stroke="#dee2e6" stroke-width="1"/>
+                <text x="1350" y="75" class="class-title" fill="#2c3e50">CONVENTIONS DE NOMMAGE</text>
+                <line x1="1210" y1="85" x2="1490" y2="85" stroke="#bdc3c7"/>
+                
+                <text x="1220" y="110" class="primary-key">PK = Clé Primaire</text>
+                <text x="1220" y="130" class="foreign-key">FK = Clé Étrangère</text>
+                
+                <text x="1220" y="160" class="class-attribute">Abréviations utilisées:</text>
+                <text x="1230" y="180" class="class-attribute">• Clt = Client</text>
+                <text x="1230" y="195" class="class-attribute">• Prod = Produit</text>
+                <text x="1230" y="210" class="class-attribute">• Cmd = Commande</text>
+                <text x="1230" y="225" class="class-attribute">• Paie = Paiement</text>
+                <text x="1230" y="240" class="class-attribute">• Qte = Quantité</text>
+                <text x="1230" y="255" class="class-attribute">• Inscr = Inscription</text>
+                <text x="1230" y="270" class="class-attribute">• Creat = Création</text>
+                <text x="1230" y="285" class="class-attribute">• Livr = Livraison</text>
+                <text x="1230" y="300" class="class-attribute">• Categ = Catégorie</text>
+                <text x="1230" y="315" class="class-attribute">• Unit = Unitaire</text>
+            </g>
+        </svg>
+    </div>
+</body>
+</html>
